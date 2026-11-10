@@ -5,7 +5,7 @@ caption: #what displays on the main page:
   position: Graduate Scholar
   image: assets/img/team/prospective_grad.png
 
-title: Prospective Undergraduate Scholar
+title: Prospective Graduate Scholar
 subtitle: Join us to conduct exciting research at the amazing Janelia Research Campus!
 image: assets/img/JRC/JRC-4-80.jpg
 alt: JRC-4-80.jpg
