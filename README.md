@@ -1,40 +1,73 @@
-# Shaohe Wang Lab Website
+# Shaohe Wang Lab website
 
-## About
+The [lab website](https://shaohewanglab.org) uses Jekyll. Most edits belong in Markdown or YAML. Jekyll generates the HTML in `_site/`.
 
-This is the website of [Shaohe Wang's Lab](https://shaohewanglab.github.io).
+## Preview locally
 
-## Development
-
-Follow [installation instructions here](https://jekyllrb.com/docs/installation/) on Jekyll to install required software.
-
-To set up your environment to develop this theme, clone this repo or your fork.
+From the repository root, use Ruby with Bundler. The preview was tested with Ruby 3.3. On Apple Silicon with Homebrew Ruby, run `export PATH="/opt/homebrew/opt/ruby/bin:$PATH"` before the first install.
 
 ```sh
-$ git clone https://github.com/shaohewanglab/shaohewanglab.github.io
-$ cd shaohewanglab.github.io
+bundle install
+./scripts/preview
 ```
 
-Then run:
+Open [the local site](http://127.0.0.1:4017/). Save edits and refresh the browser. Restart the server after changes to `_config.yml`. Stop it with Control-C. To use a different port, run `PORT=4001 ./scripts/preview`. The preview keeps analytics off.
+
+## Common edits
+
+Use a serial comma before the final “and” or “or” in lists of three or more items. Preserve the original punctuation in published titles, official names, and quotations.
+
+| To update | Edit |
+| --- | --- |
+| Papers and preprint announcements | [Publications](./_data/publications.yml) |
+| Lab milestones and other news | [News](./_data/news.yml) |
+| Research topics, captions, and related papers | [Research](./_research/) |
+| Profiles and alumni | [Team](./_team/) and [alumni](./_data/alumni.yml) |
+| Opportunities and application materials | [Join the lab](./join.html) |
+| Lab life and resource links | [Gallery](./_data/gallery.yml) and [resources](./_data/resources.yml) |
+| Menu, colors, and site details | [Navigation](./_data/navigation.yml), [palette](./_data/style.yml), and [configuration](./_config.yml) |
+
+### Links
+
+Use relative paths such as `/publications/#morales-2026` for lab pages and full URLs for external websites. The default layout opens external websites in a new tab, including links in Markdown. In HTML, use double quotes around URLs and let the layout set the target.
+
+For the lab email, use `{% include email.html %}`. Update `email.user` and `email.domain` in `_config.yml` when the address changes. The browser turns the readable `{at}` version into a clickable email link. The address is still public.
+
+### Add a paper once
+
+Copy a record in `_data/publications.yml`. Give the paper a unique, stable `id` and a quoted date like `"2026-12-14"`. The list sorts by date. Keep the author order and set `lab`, `corresponding`, or `equal` where appropriate. Use `resources` for links to code, plasmids, or other material.
+
+To announce a preprint, include `announce: true`, `news_name`, and `news_topic`. For bioRxiv, use the full-text URL with its version and `.full` suffix. Lab news and Selected publications share that URL. To link the paper from a research page, add its ID to the page’s `reading` list.
+
+Other announcements go in `_data/news.yml`. The homepage shows up to five items, including the pinned lab opening. Further active items appear under **Earlier news**. Set `announce: false` to hide a row. All files in a public repository are readable, including comments and hidden items.
+
+### Change a movie or topic
+
+Each file in `_research/` creates a project page and a direct link to it on the homepage. Its filename determines the page URL. Set `order` to change the sequence.
+
+The homepage features the `overview` movie from `index.md`. Both the overview and individual project movies play once when they come into view, then offer **Replay**. Visitors who prefer reduced motion can start playback with **Play**. The **Research overview** link on each project page returns to the homepage.
+
+Store a silent MP4 and a matching WebP poster in `assets/media/`. Set `movie` to the filename without the extension. Update `seconds` and `caption`. Captions support Markdown links. Set `movie_by` to the name on a team profile to link the credit to that person. For a separate citation or other attribution, add `credit`. To link it to a publication, set `source_paper` to the paper’s ID. Check the scale bar, time labels, and credits at phone size. Use the same aspect ratio for the poster and the movie so the player keeps its shape when playback begins.
+
+Keep local movie candidates in `_movie-options/`. The site and Git ignore that folder and files ending in `_annotated.mp4` in `assets/media/`. Use a separate name for the compressed web copy.
+
+### Update people and photos
+
+Copy a current profile in `_team/` and keep `layout: person` and `status: current`. Set `order` and use a square portrait in `assets/media/people/`. A larger `profile_image` is optional. When someone leaves, remove the current profile from the collection and add their public details to `_data/alumni.yml`.
+
+For each gallery item, supply `name-small.webp` and `name.webp` in `assets/media/gallery/`. Set `image: name` and write a descriptive caption. Use `wide: true` for panoramas.
+
+Keep the originals in the lab archive. You can use `assets/img/` for local copies while preparing photos. Git and Jekyll ignore that directory, so new clones won't include it. Use the optimized files in `assets/media/` for website links. Jekyll also excludes bibliography files and movie preparation files from the build.
+
+## Check the site
 
 ```sh
-$ bundle install
+bundle exec jekyll build --strict_front_matter
+python3 scripts/check_site.py
 ```
 
-To test the theme, run this. (Using the `--trace` flag for verbose errors.)
+The optional Python 3 check tests local links, media, anchors, page headings, and link targets in the build. Check external destinations and movie playback in a browser.
 
-```sh
-$ bundle exec jekyll serve --trace
-```
+## Credits and reuse
 
-Then open your browser at:
-
-- http://localhost:4000
-
-Add pages, documents, data, etc. like normal to test the theme's contents. As you make modifications, your site will regenerate and you should see the changes in the browser after a refresh.
-
-## License
-
-This website uses the Agency Jekyll Theme under the [MIT License](https://opensource.org/licenses/MIT) - see LIBRARY-LICENSE.txt.
-Please feel free to use this repo as a template to make your own website.
-However, images and videos added by the Shaohe Wang Lab should not be used unless explicit permission has been obtained from the author.
+The original site used the Agency Jekyll theme under the [MIT license](./LIBRARY-LICENSE.txt). The site code may be used as a template. Please obtain explicit permission from the author before reusing lab images or videos.

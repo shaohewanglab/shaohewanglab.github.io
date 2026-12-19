@@ -1,0 +1,38 @@
+---
+layout: default
+---
+<main class="section wrap project">
+  <a class="back" href="{{ '/#research' | relative_url }}">← Research overview</a>
+  <div class="project-grid">
+    <article class="prose">
+      <p class="kicker">{{ page.title }}</p>
+      <h1 class="page-title">{{ page.question }}</h1>
+      {{ content }}
+      {% assign topics = site.research | sort: 'order' %}
+      {% for topic in topics %}
+        {% if topic.url == page.url %}
+          {% assign next = forloop.index | modulo: topics.size %}
+          <a class="next-question" href="{{ topics[next].url | relative_url }}">Next question · {{ topics[next].title }}&nbsp;→</a>
+        {% endif %}
+      {% endfor %}
+    </article>
+    {% include movie.html topic=page %}
+  </div>
+  {% if page.reading and page.reading != empty %}
+  <section class="reading" aria-label="Related publications">
+    <h2 class="section-title">Related reading</h2>
+    <ul>
+      {% for key in page.reading %}
+        {% assign paper = site.data.publications | where: 'id', key | first %}
+        <li>
+          <a href="{{ '/publications/' | relative_url }}#{{ paper.id }}">{{ paper.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a>
+          <span>{{ paper.venue | escape }} · {{ paper.date | slice: 0, 4 }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  <div class="project-end">
+    <a href="{{ '/join/' | relative_url }}">Join the lab →</a>
+  </div>
+</main>

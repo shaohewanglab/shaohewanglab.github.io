@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<main class="section wrap person-profile">
+  <a href="{{ '/' | relative_url }}#team" class="person-return"><span aria-hidden="true">←</span> All team members</a>
+  <div class="person-grid">
+    <div class="person-portrait">
+      <img src="{{ page.profile_image | default: page.image | relative_url }}" alt="Portrait of {{ page.title | escape }}">
+    </div>
+    <div class="person-biography">
+      <header>
+        <h1 class="page-title">{{ page.title | escape }}</h1>
+        <p>{{ page.role | escape }} <span>·</span> {{ page.degree }} <span>·</span> {{ page.pronouns }}</p>
+        {% if page.links %}
+          <ul>
+            {% for link in page.links %}
+              <li><a href="{{ link.url | relative_url | escape }}"{% if link.download %} download{% endif %}>{{ link.label | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </header>
+      {{ content }}
+    </div>
+  </div>
+</main>

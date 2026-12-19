@@ -1,0 +1,35 @@
+{% assign clip = include.topic %}
+{% assign path = '/assets/media/' | append: clip.movie %}
+<figure class="movie">
+  <video width="500" height="500"
+    src="{{ path | append: '.mp4' | relative_url }}" poster="{{ path | append: '.webp' | relative_url }}"
+    aria-label="{{ clip.title | escape }}" aria-describedby="caption-{{ clip.slug | default: 'overview' }}"
+    controls muted playsinline preload="none"></video>
+  <div class="transport" hidden>
+    <button type="button" class="play">Play</button>
+    <input type="range" min="0" max="{{ clip.seconds }}" step="0.01" value="0" aria-label="Seek through {{ clip.title | escape }}">
+    <output aria-live="off">0:{{ clip.seconds | prepend: '0' | slice: -2, 2 }}</output>
+    <button type="button" class="fullscreen" aria-label="Full screen">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M1 6V1H6 M10 1H15V6 M15 10V15H10 M6 15H1V10"/>
+      </svg>
+    </button>
+  </div>
+  <figcaption id="caption-{{ clip.slug | default: 'overview' }}">
+    {{ clip.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}
+    {% if clip.movie_by or clip.credit %}
+      <span class="movie-credit">
+        {% if clip.movie_by %}
+          {% assign creator = site.team | where: 'title', clip.movie_by | first %}
+          Movie by {% if creator %}<a href="{{ creator.url | relative_url }}">{{ creator.title | escape }}</a>{% else %}{{ clip.movie_by | escape }}{% endif %}
+          {% if clip.credit %} · {% endif %}
+        {% endif %}
+        {% if clip.source_paper %}
+          <a href="{{ '/publications/' | relative_url }}#{{ clip.source_paper }}">{{ clip.credit | escape }}</a>
+        {% else %}
+          {{ clip.credit | escape }}
+        {% endif %}
+      </span>
+    {% endif %}
+  </figcaption>
+</figure>

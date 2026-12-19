@@ -1,41 +1,38 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that.
-# This file is *NOT* reloaded automatically when you use 'bundle exec jekyll serve'.
-# If you change this file, please restart the server process.
-
-# Site settings
-# are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable you would like, and they will be accessible
-# in the templates via {{ site.myvariable }}.
-
-# theme: jekyll-agency
-remote_theme: raviriley/agency-jekyll-theme
-
-url    : "" # the base hostname & protocol for your site, e.g. http://example.com
-baseurl: "" # the subpath of your site, e.g. /blog
-
-title      : Shaohe Wang Lab
-email      : wangs6@janelia.hhmi.org #this is also the email contact forms will go to
-description: "Lab website of Shaohe Wang's lab at HHMI Janelia."
-author     : Shaohe Wang Lab
-# logo:     #optional, defaults to site title
-  # path: assets\img\clients\creative-market.jpg
-  # height: 60 #height in px, defaults to 52px
-
-locale: "en-US" # See available languages in _data/sitetext.yml
-
+title: Shaohe Wang Lab
+affiliation: HHMI Janelia Research Campus
+description: How do cells make organs? At HHMI Janelia, we study how cells use local information to build branched organs.
+url: https://shaohewanglab.org
+baseurl: ""
+email:
+  user: wangs6
+  domain: janelia.hhmi.org
+bluesky: https://bsky.app/profile/shaohewanglab.bsky.social
+github: https://github.com/shaohewanglab
 analytics:
   google: G-Z20RPVV8DC
 
 collections:
-  research:
   team:
+    output: true
+    permalink: /people/:name/
+  research:
+    output: true
+    permalink: /research/:name/
 
-markdown: kramdown
+defaults:
+  - scope:
+      path: ""
+      type: research
+    values:
+      layout: project
 
-# Uncomment following line to use Formspree form ID based URL instead of email based URL
-# Details: https://help.formspree.io/hc/en-us/articles/360017735154-How-to-prevent-spam
-# formspree_form_path: "f/a_form_id"
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - scripts
+  - assets/movie_making
+  - assets/bibliography
+  - assets/img
+  - assets/media/*_annotated.mp4

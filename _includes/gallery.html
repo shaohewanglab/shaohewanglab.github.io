@@ -1,0 +1,24 @@
+<section id="fun" class="section wrap gallery" aria-labelledby="gallery-title">
+  <h2 class="section-title" id="gallery-title">Lab life</h2>
+  <div class="photos">
+    {% for photo in site.data.gallery %}
+      {% assign base = '/assets/media/gallery/' | append: photo.image %}
+      <a{% if photo.wide %} class="wide"{% endif %} href="{{ base | append: '.webp' | relative_url }}" aria-haspopup="dialog">
+        <img loading="lazy" decoding="async" width="560" height="420" src="{{ base | append: '-small.webp' | relative_url }}" alt="{{ photo.caption | escape }}">
+      </a>
+    {% endfor %}
+  </div>
+  <dialog class="lightbox" aria-label="Lab photos">
+    <p class="sr-only" tabindex="-1" autofocus>Use the left and right arrow keys to browse photos. Press Escape to close.</p>
+    <form method="dialog"><button>Close <span aria-hidden="true">×</span></button></form>
+    <figure>
+      <img alt="">
+      <figcaption aria-live="polite"></figcaption>
+    </figure>
+    <div class="gallery-controls">
+      <button type="button" data-step="-1">← Previous</button>
+      <span></span>
+      <button type="button" data-step="1">Next →</button>
+    </div>
+  </dialog>
+</section>

@@ -1,12 +1,16 @@
 .DS_Store
+.bundle/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+_site/
+vendor/
 *.gem
-.bundle
-.sass-cache
-.jekyll-cache
-_site
-Gemfile.lock
-unused
-bootstrap-reference.html
+.ipynb_checkpoints/
 *checkpoint.ipynb
 *checkpoint.py
-.ipynb_checkpoints/
+
+# Local originals and movie alternatives. The site uses web copies.
+/assets/img/
+/_movie-options/
+/assets/media/*_annotated.mp4

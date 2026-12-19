@@ -1,12 +1,5 @@
-#Color Customization
-highlight: "#930084"
-#white: "#FF0000"
-#black: "#000"
-
-#Image Customization
-header-image: "../img/Lab-website-header-short.gif"
-contact-image: "../img/contact.png"
-#Font Awesome icon for research grid when an item is hovered over
-research-icon: fas fa-expand-arrows-alt fa-3x #default: fas fa-plus fa-3x
-#Font Awesome icon for team member when an item is hovered over
-team-icon: fas fa-plus fa-3x
+accent: "#930084"
+background: "#f5f6f7"
+ink: "#19252a"
+muted: "#4a575e"
+rule: "#d4d9dd"

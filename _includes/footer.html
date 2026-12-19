@@ -1,60 +1,26 @@
-<!-- Footer -->
-<!-- <footer class="footer" id="footer" style="background-color: white"> -->
-<footer class="footer" id="footer">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-md-4 text-md-left">
-        <span class="copyright"
-          >Copyright &copy; {{ site.title }} {{ 'now' | date: "%Y" }}</span
-        >
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2 class="section-title">Contact</h2>
+        {% include email.html %}
       </div>
-      <!-- Social Media -->
-      <div class="col-md-4">
-        <ul class="list-inline social-buttons">
-          {% for link in site.data.sitetext[site.locale].footer.social %}
-          <li class="list-inline-item">
-            {% if link.url %}
-            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
-              {% if link.icon %}<i class="{{ link.icon }}"></i>{% endif %}
-            </a>
-            {% endif %}
-          </li>
-          {% endfor %}
-        </ul>
+      <div class="address">
+        <strong>Shaohe Wang Lab</strong><br>
+        HHMI Janelia Research Campus<br>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Janelia+Research+Campus+Ashburn+Virginia">Ashburn, Virginia ↗</a>
       </div>
-      <!-- Affiliation -->
-      <div class="col-md-4 text-md-right">
-        <ul class="list-inline affiliation">
-          {% for link in site.data.sitetext[site.locale].footer.affiliation %}
-          <li class="list-inline-item">
-            {% if link.url %}
-            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
-              {% if link.logo %}
-              <img src="{{ link.logo }}" alt="{{ link.name }}">
-              {% else %}
-              {{ link.name }}
-              {% endif %}
-            </a>
-            {% endif %}
-          </li>
-          {% endfor %}
-        </ul>
+      <div class="social">
+        <a href="{{ site.bluesky }}">Bluesky ↗</a>
+        <a href="{{ site.github }}">GitHub ↗</a>
+        <a href="{{ '/#timeline' | relative_url }}">Lab news</a>
+        <a href="{{ '/#fun' | relative_url }}">Lab life</a>
       </div>
+    </div>
+    <div class="colophon">
+      <a href="https://www.janelia.org/"><img src="{{ '/assets/media/HHMI_Janelia_Logo-Black.png' | relative_url }}" width="148" loading="lazy" alt="HHMI Janelia"></a>
+      <span>© {{ 'now' | date: '%Y' }} {{ site.title }}</span>
+      <a href="{{ '/legal.html' | relative_url }}">Privacy</a>
     </div>
   </div>
 </footer>
-{% if page.layout == "page" %}
-<script>
-  fixPageShort();
-  function fixPageShort() {
-    if (window.innerHeight > document.body.offsetHeight) {
-      document.getElementById("footer").style.position = "fixed";
-      document.getElementById("footer").style.bottom = 0;
-      document.getElementById("footer").style.right = 0;
-      document.getElementById("footer").style.left = 0;
-      document.getElementById("footer").style.width = "100%";
-    }
-  }
-</script>
-{% endif %}
-<!-- End Footer -->

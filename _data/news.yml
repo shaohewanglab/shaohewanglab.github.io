@@ -1,0 +1,56 @@
+# Use quoted dates (YYYY-MM or YYYY-MM-DD). Only announce: true goes online.
+# The five visible items include the pinned lab opening. Older active events
+# move into Earlier news. Add preprint announcements to publications.yml.
+- date: "2022-09"
+  announce: true
+  pinned: true
+  title: "Lab opens!"
+  detail: "Our lab joins [4D Cellular Physiology](https://4dcpjanelia.org) at HHMI Janelia."
+
+- date: "2025-08"
+  announce: true
+  title: "Christian joins the lab!"
+  detail: "Welcome to Janelia, Christian!"
+
+- date: "2024-05"
+  announce: true
+  title: "Angelo’s book chapter is online!"
+  paper: morales-2024
+  detail: "Congrats, Angelo!"
+
+- date: "2024-05"
+  announce: true
+  title: "Ryan joins the lab!"
+  detail: "Welcome to Janelia, Ryan!"
+
+- date: "2024-03"
+  announce: true
+  title: "Yihe joins the lab!"
+  detail: "Welcome to Janelia, Yihe!"
+
+- date: "2023-07"
+  announce: true
+  title: "Shunze joins the lab!"
+  detail: "Welcome to Janelia, Shunze!"
+
+- date: "2023-06"
+  announce: true
+  title: "Di’s review on tissue morphogenesis is online!"
+  paper: wu-2023
+  detail: "Congrats, Di!"
+
+# Older announcements retained for reference.
+- date: "2023-06"
+  announce: false
+  title: "Katherine joins the lab!"
+  detail: "Welcome to Janelia, Katherine!"
+
+- date: "2023-04"
+  announce: false
+  title: "Angelo joins the lab!"
+  detail: "Welcome to Janelia, Angelo!"
+
+- date: "2022-11"
+  announce: false
+  title: "Di joins the lab!"
+  detail: "Di recently finished her postdoc in Jurrien Dean’s lab at the NIH."

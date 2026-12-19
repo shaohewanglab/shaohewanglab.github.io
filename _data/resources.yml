@@ -1,0 +1,17 @@
+# Displayed in this order. The general course links are saved below for review.
+- title: Lab protocols
+  url: https://snownontrace.github.io/
+  description: Methods, reagents, and practical notes from the lab.
+- title: Electronic lab notebook
+  url: https://snownontrace.github.io/simple-e-lab-notebook.html
+  description: Keep a searchable record of experiments with Markdown and Git.
+- title: Git instructions
+  url: https://swcarpentry.github.io/git-novice/
+  description: Learn version control with Software Carpentry’s hands-on Git lesson.
+
+# Microscopy — https://www.ibiology.org/online-biology-courses/microscopy-series/
+# Python — https://swcarpentry.github.io/python-novice-gapminder/
+# Software Carpentry — https://software-carpentry.org/lessons/index.html
+# Data Carpentry — https://datacarpentry.org/
+# Linear algebra — https://www.youtube.com/watch?v=7UJ4CFRGd-U&list=PL221E2BBF13BECF6C
+# Scientific presentations — https://www.ibiology.org/professional-development/scientific-presentations/

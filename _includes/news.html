@@ -1,0 +1,29 @@
+{% assign active_news = site.data.news | concat: site.data.publications | where: "announce", true | sort: "date" | reverse %}
+{% assign pinned_news = active_news | where: "pinned", true %}
+{% assign dated_news = active_news | where_exp: "event", "event.pinned != true" %}
+{% assign news_slots = 5 | minus: pinned_news.size | at_least: 0 %}
+{% assign latest_news = dated_news | slice: 0, news_slots | concat: pinned_news %}
+
+<section class="section lab-news" id="timeline" aria-labelledby="news-heading">
+  <div class="wrap">
+    <div class="news-heading">
+      <h2 class="section-title" id="news-heading">Lab news</h2>
+      <a id="publications" href="{{ '/publications/' | relative_url }}">Selected publications <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="news-list">
+      {% for event in latest_news %}
+        {% include news-row.html event=event %}
+      {% endfor %}
+    </ul>
+    {% if dated_news.size > news_slots %}
+      <details class="news-archive">
+        <summary>Earlier news</summary>
+        <ul class="news-list">
+          {% for event in dated_news offset:news_slots %}
+            {% include news-row.html event=event %}
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,172 @@
+# Add a paper with a stable id and a quoted date (YYYY or YYYY-MM-DD).
+# For an announcement, supply the full date, announce, news_name, and news_topic.
+# Author flags control boldface (lab), # (corresponding), and * (equal).
+# Use Markdown italics in titles, e.g. *C. elegans*.
+
+- id: morales-2026
+  date: "2026-12-14"
+  title: "Actomyosin extracts cleaved collagen IV to preserve basement membrane integrity during branching morphogenesis"
+  url: "https://www.biorxiv.org/content/10.64898/2026.12.10.772448v1.full"
+  venue: "bioRxiv"
+  authors:
+    - { name: "E. Angelo Morales", lab: true }
+    - { name: "Di Wu", lab: true }
+    - { name: "Boaz Mohar" }
+    - { name: "Jianping Zhu" }
+    - { name: "Luke D. Lavis" }
+    - { name: "Shaohe Wang", lab: true, corresponding: true }
+  resources:
+    - label: "GitHub repo"
+      url: "https://github.com/shaohewanglab/Morales2026"
+  announce: true
+  news_name: "Angelo"
+  news_topic: "collagen IV turnover"
+
+- id: tauber-2026
+  date: "2026-12-11"
+  title: "Basement membrane dynamics govern salivary gland budding morphogenesis"
+  url: "https://www.biorxiv.org/content/10.64898/2026.12.09.772439v1.full"
+  venue: "bioRxiv"
+  authors:
+    - { name: "Justin Tauber" }
+    - { name: "E. Angelo Morales", lab: true }
+    - { name: "Hangyu Li" }
+    - { name: "Jijun Cui" }
+    - { name: "Carsen Stringer" }
+    - { name: "Gary P. T. Choi" }
+    - { name: "Shaohe Wang", lab: true, corresponding: true }
+    - { name: "L. Mahadevan", corresponding: true }
+  resources:
+    - label: "GitHub repo"
+      url: "https://github.com/shaohewanglab/Tauber2026"
+  announce: true
+  news_name: "Justin"
+  news_topic: "basement membrane dynamics"
+
+- id: wu-2026
+  date: "2026-08-20"
+  title: "WHaloForce enables chemigenetic imaging of molecular tension in living cells and animals"
+  url: "https://www.biorxiv.org/content/10.64898/2026.08.18.745627v2.full"
+  venue: "bioRxiv"
+  authors:
+    - { name: "Di Wu", lab: true }
+    - { name: "E. Angelo Morales", lab: true }
+    - { name: "Joon Lee" }
+    - { name: "Sushil Pangeni" }
+    - { name: "Helen Farrants" }
+    - { name: "Katherine A. Hutchings", lab: true }
+    - { name: "Robert J. Barndt" }
+    - { name: "Qi Yu" }
+    - { name: "Xuesong Li" }
+    - { name: "Hari Shroff" }
+    - { name: "Haodi Wu" }
+    - { name: "Alison G. Tebo" }
+    - { name: "Luke D. Lavis" }
+    - { name: "Eric R. Schreiter" }
+    - { name: "Taekjip Ha" }
+    - { name: "Shaohe Wang", lab: true, corresponding: true }
+  resources:
+    - label: "GitHub repo"
+      url: "https://github.com/shaohewanglab/WHaloForce"
+    - label: "Addgene plasmids"
+      url: "https://www.addgene.org/browse/article/28277098/"
+  announce: true
+  news_name: "Di"
+  news_topic: "WHaloForce"
+
+- id: morales-2024
+  date: "2024"
+  title: "Salivary gland developmental mechanics"
+  url: "https://www.sciencedirect.com/science/article/pii/S0070215324000826?via%3Dihub"
+  venue: "Curr Top Dev Biol"
+  authors:
+    - { name: "Angelo Morales", lab: true }
+    - { name: "Shaohe Wang", lab: true, corresponding: true }
+  resources:
+    - label: "Author manuscript (PDF)"
+      url: "https://drive.google.com/file/d/1d7FXLD1UuKi4lVCogIQoIJAa4a6aT_Ou/view?usp=sharing"
+
+- id: wu-2023
+  date: "2023"
+  title: "Tissue Morphogenesis Through Dynamic Cell and Matrix Interactions"
+  url: "https://www.annualreviews.org/doi/abs/10.1146/annurev-cellbio-020223-031019"
+  venue: "Annu Rev Cell Dev Biol"
+  authors:
+    - { name: "Di Wu", lab: true }
+    - { name: "Kenneth M. Yamada", corresponding: true }
+    - { name: "Shaohe Wang", lab: true, corresponding: true }
+
+- id: wang-2021
+  date: "2021"
+  title: "Budding epithelial morphogenesis driven by cell-matrix versus cell-cell adhesion"
+  url: "https://doi.org/10.1016/j.cell.2021.05.015"
+  venue: "Cell"
+  authors:
+    - { name: "Shaohe Wang", lab: true, corresponding: true }
+    - { name: "Kazue Matsumoto" }
+    - { name: "Samantha R. Lish" }
+    - { name: "Alexander X. Cartagena-Rivera" }
+    - { name: "Kenneth M. Yamada", corresponding: true }
+  resources:
+    - label: "NIDCR News"
+      url: "https://www.nidcr.nih.gov/news-events/nidcr-news/2021/mimicking-mother-nature-grow-artificial-gland"
+    - label: "Dev Cell spotlight"
+      url: "https://www.sciencedirect.com/science/article/abs/pii/S1534580721006316"
+    - label: "Figshare data"
+      url: "https://doi.org/10.35092/yhjc.c.5404533.v2"
+    - label: "GitHub repo"
+      url: "https://github.com/snownontrace/public-scripts-Wang2020-branching-morphogenesis.git"
+    - label: "Addgene plasmids"
+      url: "https://www.addgene.org/browse/article/28216665/"
+
+- id: wang-2019
+  date: "2019"
+  title: "A high-content imaging approach to profile *C. elegans* embryonic development"
+  url: "https://doi.org/10.1242/dev.174029"
+  venue: "Development"
+  authors:
+    - { name: "Shaohe Wang", lab: true, equal: true }
+    - { name: "Stacy D. Ochoa", equal: true }
+    - { name: "Renat N. Khaliullin", equal: true }
+    - { name: "Adina Gerson-Gurwitz" }
+    - { name: "Jeffrey M. Hendel" }
+    - { name: "Zhiling Zhao" }
+    - { name: "Ronald Biggs" }
+    - { name: "Andrew D. Chisholm" }
+    - { name: "Arshad Desai" }
+    - { name: "Karen Oegema" }
+    - { name: "Rebecca A. Green" }
+
+- id: wang-development-2017
+  date: "2017"
+  title: "A toolkit for GFP-mediated tissue-specific protein degradation in *C. elegans*"
+  url: "https://doi.org/10.1242/dev.150094"
+  venue: "Development"
+  authors:
+    - { name: "Shaohe Wang", lab: true }
+    - { name: "Ngang Heok Tang" }
+    - { name: "Pablo Lara-Gonzalez" }
+    - { name: "Zhiling Zhao" }
+    - { name: "Dhanya K. Cheerambathur" }
+    - { name: "Bram Prevo" }
+    - { name: "Andrew D. Chisholm" }
+    - { name: "Arshad Desai" }
+    - { name: "Karen Oegema" }
+  resources:
+    - label: "Addgene plasmids"
+      url: "https://www.addgene.org/browse/article/28189865/"
+
+- id: wang-2015
+  date: "2015"
+  title: "NOCA-1 functions with γ-tubulin and in parallel to Patronin to assemble non-centrosomal microtubule arrays in *C. elegans*"
+  url: "https://elifesciences.org/articles/08649"
+  venue: "eLife"
+  authors:
+    - { name: "Shaohe Wang", lab: true }
+    - { name: "Di Wu", lab: true }
+    - { name: "Sophie Quintin" }
+    - { name: "Rebecca A Green" }
+    - { name: "Dhanya K Cheerambathur" }
+    - { name: "Stacy D Ochoa" }
+    - { name: "Arshad Desai" }
+    - { name: "Karen Oegema" }

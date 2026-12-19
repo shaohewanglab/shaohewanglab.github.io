@@ -1,59 +1,14 @@
-#
-# Work based on https://github.com/mmistakes/minimal-mistakes/blob/master/_data/ui-text.yml
-#
-# Configuration: Add to _config.yml
-# locale: "en-US"  [YOUR PREFERRED LOCALE]
-#
-# How to use:
-# {{ site.data.navigation[site.locale].nav.<var_name> | default: 'text' }}
-
-# English (default)
-# -----------------
-en: &DEFAULT_EN
-  nav:
-    - title: "Research"
-      section: research
-    - title: "Team"
-      section: team
-    - title: "Publications"
-      section: publications
-    - title: "Resources"
-      section: resources
-    - title: "Fun"
-      section: fun
-    - title: "News"
-      section: timeline
-    - title: "Contact"
-      section: contact
-
-en-US:
-  <<: *DEFAULT_EN
-en-CA:
-  <<: *DEFAULT_EN
-en-GB:
-  <<: *DEFAULT_EN
-en-AU:
-  <<: *DEFAULT_EN
-
-# # Spanish
-# # -------
-# es: &DEFAULT_ES
-#   nav:
-#     - title: "Servicios"
-#       section: servicios
-#     - title: "Portafolio"
-#       section: portafolio
-#     - title: "Sobre Nosotros"
-#       section: nosotros
-#     - title: "Cronología"
-#       section: cronologia
-#     - title: "Equipo"
-#       section: equipo
-#     - title: "Contáctenos"
-#       section: contacto
-#     - title: "Fuente de la plantilla"
-#       url: https://github.com/raviriley/agency-jekyll-theme/
-# es-ES:
-#   <<: *DEFAULT_ES
-# es-CO:
-#   <<: *DEFAULT_ES
+- name: Research
+  path: /#research
+  collection: research
+- name: People
+  path: /#team
+  collection: team
+- name: Publications
+  path: /publications/
+- name: Resources
+  path: /#resources
+- name: Join us
+  path: /join/
+- name: Contact
+  path: /#contact

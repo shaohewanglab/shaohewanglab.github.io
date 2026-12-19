@@ -1,0 +1,18 @@
+{% assign item = include.event %}
+{% assign month = item.date | slice: 0, 7 %}
+<li>
+  <time datetime="{{ month }}">{{ month | append: "-01" | date: "%b %Y" }}</time>
+  <div>
+    {% if item.news_topic %}
+      {{ item.news_name | escape }}’s <a href="{{ item.url | escape }}">preprint on {{ item.news_topic | escape }}</a> is online!
+      <span>Congrats, {{ item.news_name | escape }}!</span>
+    {% else %}
+      {% if item.paper %}
+        <a href="{{ '/publications/' | relative_url }}#{{ item.paper }}">{{ item.title | escape }}</a>
+      {% else %}
+        {{ item.title | escape }}
+      {% endif %}
+      {% if item.detail %}<span>{{ item.detail | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% endif %}
+    {% endif %}
+  </div>
+</li>

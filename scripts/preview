@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+# macOS also ships an older system Ruby. Prefer Homebrew when present.
+if [ -x /opt/homebrew/opt/ruby/bin/ruby ]; then
+  PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+  export PATH
+fi
+bundle check
+exec bundle exec jekyll serve --host 127.0.0.1 --port "${PORT:-4017}" --strict_front_matter

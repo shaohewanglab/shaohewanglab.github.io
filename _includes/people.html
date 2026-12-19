@@ -1,0 +1,37 @@
+{% assign current_people = site.team | where: "status", "current" | sort: "order" %}
+{% assign alumni = site.data.alumni | where: "status", "alumni" %}
+<section class="section people" id="team" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="people-heading">
+      <h2 class="section-title" id="team-title">Our team</h2>
+      <a href="{{ '/join/' | relative_url }}">Join the lab <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="people-grid">
+      {% for person in current_people %}
+        <li>
+          <a href="{{ person.url | relative_url }}">
+            <img width="480" height="480" loading="lazy" decoding="async" src="{{ person.image | relative_url }}" alt="">
+            <span class="people-name">{{ person.title | escape }}</span>
+            <span class="people-role">{{ person.role | escape }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    <details class="people-alumni" id="alumni">
+      <summary>Lab alumni <span>({{ alumni.size }})</span></summary>
+      <ul>
+        {% for person in alumni %}
+          <li>
+            <h3>{{ person.name | escape }} <small>{{ person.pronouns }}</small></h3>
+            <div>{{ person.role | escape }}</div>
+            <div class="people-dates">{{ person.dates }}</div>
+            <dl>
+              <dt>Before</dt><dd>{{ person.before | escape }}</dd>
+              <dt>After</dt><dd>{{ person.after | escape }}</dd>
+            </dl>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  </div>
+</section>

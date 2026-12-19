@@ -1,50 +1,14 @@
-<!-- Navigation -->
-<nav
-  class="navbar navbar-expand-lg navbar-dark fixed-top"
-  id="mainNav"
-  style="background-color: #212529"
->
-  <div class="container">
-    <a class="navbar-brand js-scroll-trigger" href="{{ site.baseurl }}/#">
-      {%- if site.logo -%}
-      <img
-        height="{{ site.logo.height | default: 52 }}"
-        src="{{ site.logo.path }}"
-      />
-      {%- else -%} {{ site.title }} {%- endif -%}
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <strong>{{ site.title }}</strong>
+      <span>{{ site.affiliation }}</span>
     </a>
-    <button
-      class="navbar-toggler navbar-toggler-right"
-      type="button"
-      data-toggle="collapse"
-      data-target="#navbarResponsive"
-      aria-controls="navbarResponsive"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
-    >
-      Menu<i class="fas fa-bars"></i>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarResponsive">
-      <ul class="navbar-nav text-uppercase ml-auto">
-        {%- for link in site.data.navigation[site.locale].nav -%}
-        <li class="nav-item">
-          {%- if link.url -%}
-          <a class="nav-link js-scroll-trigger" href="{{ link.url }}"
-            >{{ link.title }}</a
-          >
-          {%- else if link.section -%}
-          <a
-            class="nav-link js-scroll-trigger"
-            href="{{ site.baseurl }}/#{{ link.section }}"
-            >{{ link.title }}</a
-          >
-          {%- else -%}
-          <a class="nav-link js-scroll-trigger" href="#">{{ link.title }}</a>
-          {%- endif -%}
-        </li>
-        {%- endfor -%}
-      </ul>
-    </div>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav aria-label="Main" id="navigation">
+      {% for entry in site.data.navigation %}
+        <a href="{{ entry.path | relative_url }}"{% if page.url == entry.path %} aria-current="page"{% elsif page.collection == entry.collection and entry.collection %} aria-current="location"{% elsif page.layout == 'home' and forloop.first %} aria-current="location"{% endif %}>{{ entry.name }}</a>
+      {% endfor %}
+    </nav>
   </div>
-</nav>
-<!-- End Navigation -->
+</header>
