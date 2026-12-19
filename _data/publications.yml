@@ -63,7 +63,7 @@
     - { name: "Alison G. Tebo" }
     - { name: "Luke D. Lavis" }
     - { name: "Eric R. Schreiter" }
-    - { name: "Taekjip Ha" }
+    - { name: "Taekjip Ha", corresponding: true }
     - { name: "Shaohe Wang", lab: true, corresponding: true }
   resources:
     - label: "GitHub repo"
