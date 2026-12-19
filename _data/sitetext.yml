@@ -152,18 +152,26 @@ en: &DEFAULT_EN
       #   year: "May 2024"
       #   desc: "Welcome to Janelia, Ryan!"
       #   image: assets/img/timeline/JRC_morning_002.jpg
-      - title: Angelo's <a href="https://www.sciencedirect.com/science/article/pii/S0070215324000826?via%3Dihub" target="_blank">book chapter</a> is online!
-        year: "May 2024"
-        desc: "Congrats, Angelo!"
-        image: assets/img/timeline/3.jpg
-      - title: "Christian joins the lab!"
-        year: "Aug 2025"
-        desc: "Welcome to Janelia, Christian!"
-        image: assets/img/timeline/JRC_morning_002.jpg
+      # - title: Angelo's <a href="https://www.sciencedirect.com/science/article/pii/S0070215324000826?via%3Dihub" target="_blank">book chapter</a> is online!
+      #   year: "May 2024"
+      #   desc: "Congrats, Angelo!"
+      #   image: assets/img/timeline/3.jpg
+      # - title: "Christian joins the lab!"
+      #   year: "Aug 2025"
+      #   desc: "Welcome to Janelia, Christian!"
+      #   image: assets/img/timeline/JRC_morning_002.jpg
       - title: Di's <a href="https://www.biorxiv.org/content/10.64898/2026.08.18.745627v1.full" target="_blank">preprint on WHaloForce</a> is online!
         year: "Aug 2026"
         desc: "Congrats, Di!"
         image: assets/img/timeline/JRC_morning_001.jpg
+      - title: Justin's <a href="https://www.biorxiv.org/content/10.64898/2026.12.09.772439v1.full" target="_blank">preprint on basement membrane dynamics</a> is online!
+        year: "Dec 2026"
+        desc: "Congrats, Justin!"
+        image: assets/img/timeline/3.jpg
+      - title: Angelo's <a href="https://www.biorxiv.org/content/10.64898/2026.12.10.772448v1.full" target="_blank">preprint on collagen IV turnover</a> is online!
+        year: "Dec 2026"
+        desc: "Congrats, Angelo!"
+        image: assets/img/timeline/JRC_morning_002.jpg
     # end: yes
     # end_title: "Come work with us!"
     # end_desc: We have opportunities for graduate students and undergraduate scholars! See prospective positions in <a class="js-scroll-trigger" href="#team">TEAM</a> for details.
