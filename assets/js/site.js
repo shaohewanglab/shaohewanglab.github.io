@@ -169,9 +169,47 @@ if (movies.length && 'IntersectionObserver' in window) {
   }
 }
 
+// Measure the invitation independently of movie playback and motion preferences.
+const predictionLink = document.querySelector('.try-branching');
+if (predictionLink && typeof window.gtag === 'function') {
+  let viewed = false;
+  let observer;
+
+  function recordView() {
+    if (viewed || document.hidden) return;
+    viewed = true;
+    observer?.disconnect();
+    document.removeEventListener('visibilitychange', observeLink);
+    window.gtag('event', 'branching_link_view');
+  }
+
+  function observeLink() {
+    observer.disconnect();
+    if (!document.hidden) observer.observe(predictionLink);
+  }
+
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.intersectionRatio >= .5)) recordView();
+    }, { threshold: .5, rootMargin: `-${mast.offsetHeight}px 0px 0px` });
+    document.addEventListener('visibilitychange', observeLink);
+    observeLink();
+  }
+
+  function recordClick() {
+    // A quick click can precede the first visibility callback.
+    recordView();
+    window.gtag('event', 'branching_link_click');
+  }
+  predictionLink.addEventListener('click', recordClick);
+  predictionLink.addEventListener('auxclick', event => {
+    if (event.button === 1) recordClick();
+  });
+}
+
 // Cue the prediction link after a full viewing, with one reminder 30 seconds later.
 const overviewMovie = document.querySelector('#view-overview video');
-const predictionArrow = document.querySelector('.try-branching span');
+const predictionArrow = predictionLink?.querySelector('span');
 if (overviewMovie && predictionArrow) {
   const clearCue = () => predictionArrow.classList.remove('cue');
   predictionArrow.addEventListener('animationend', clearCue);

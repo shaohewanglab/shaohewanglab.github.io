@@ -21,6 +21,7 @@ function prepareTrial(trial) {
   const markers = rim && setupMarks(trial, scope, rim, updateChoice);
   const start = Number(video.dataset.start);
   let end, frame;
+  let completionReported = false;
 
   // Tap either a letter or its bud.
   function place(event) {
@@ -93,6 +94,12 @@ function prepareTrial(trial) {
     ring.hidden = finding.hidden = scrub.hidden = false;
     if (restart) restart.hidden = false;
     reveal.textContent = 'Replay';
+
+    // Count the first result for each exercise, including across replays and Start over.
+    if (prediction.hidden && !completionReported) {
+      completionReported = true;
+      window.gtag?.('event', markers ? 'branching_bud_complete' : 'branching_gland_complete');
+    }
   }
 
   function follow() {

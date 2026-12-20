@@ -62,6 +62,19 @@ For each gallery item, supply `name-small.webp` and `name.webp` in `assets/media
 
 Keep the originals in the lab archive. You can use `assets/img/` for local copies while preparing photos. Git and Jekyll ignore that directory, so new clones won't include it. Use the optimized files in `assets/media/` for website links. Jekyll also excludes bibliography files and movie preparation files from the build.
 
+## Interactive branching analytics
+
+The production site sends four Google Analytics events. In **Reports → Engagement → Events**, filter by `branching_` and use **Total users** for distinct visitors or **Event count** for occurrences.
+
+| Event | When it counts |
+| --- | --- |
+| `branching_link_view` | Once per homepage load when at least half the invitation is visible in a foreground tab, or when a visitor activates it first |
+| `branching_link_click` | Each activation of the homepage invitation, including keyboard and middle clicks |
+| `branching_gland_complete` | The first time the whole-gland result appears after a prediction |
+| `branching_bud_complete` | The first time the single-bud result appears after a prediction |
+
+Each exercise counts independently once per page load. Switching exercises, replaying, scrubbing, and using **Start over** do not add repeat completions. Visitors can also reach either exercise directly. The events omit guesses, mark counts, and coordinates. Analytics stays off in local previews.
+
 ## Check the site
 
 ```sh
