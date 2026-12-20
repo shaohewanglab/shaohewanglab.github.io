@@ -1,0 +1,10 @@
+<div class="trial-actions">
+  <button class="reveal" type="button" disabled>Loading movie…</button>
+  <button class="next-trial" type="button"{% unless include.skip %} hidden{% endunless %}>{{ include.next }} →</button>
+</div>
+<div class="scrub" hidden>
+  <span>Before</span>
+  <input type="range" min="0" max="100" value="0" aria-label="Compare before and after">
+  <span>After</span>
+</div>
+<p class="video-error" role="alert" hidden>This movie couldn’t load. <a href="{{ '/#research' | relative_url }}">Return to the research overview</a>.</p>

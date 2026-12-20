@@ -8,7 +8,7 @@
     <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
     <nav aria-label="Main" id="navigation">
       {% for entry in site.data.navigation %}
-        <a href="{{ entry.path | relative_url }}"{% if page.url == entry.path %} aria-current="page"{% elsif page.collection == entry.collection and entry.collection %} aria-current="location"{% elsif page.layout == 'home' and forloop.first %} aria-current="location"{% endif %}>{{ entry.name }}</a>
+        <a href="{{ entry.path | relative_url }}"{% if page.url == entry.path %} aria-current="page"{% elsif page.collection == entry.collection and entry.collection %} aria-current="location"{% elsif page.interactive and entry.collection == 'research' %} aria-current="location"{% elsif page.layout == 'home' and forloop.first %} aria-current="location"{% endif %}>{{ entry.name }}</a>
       {% endfor %}
     </nav>
   </div>

@@ -11,6 +11,10 @@
     <link rel="preload" href="{{ '/assets/fonts/source-sans-3-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
     <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+    {% if page.interactive %}
+      <link rel="stylesheet" href="{{ '/assets/css/branching.css' | relative_url }}">
+      <script type="module" src="{{ '/assets/js/branching.js' | relative_url }}"></script>
+    {% endif %}
     {% if jekyll.environment == 'production' and site.analytics.google %}
       <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google }}"></script>
       <script>

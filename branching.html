@@ -1,0 +1,105 @@
+---
+layout: default
+title: Predicting a branch
+permalink: /branching/
+description: Pause two time-lapse movies of developing salivary glands, make a prediction, and watch where a new cleft forms.
+interactive: true
+---
+<main class="wrap section branching">
+  <a href="{{ '/#research' | relative_url }}" class="back">← Research overview</a>
+  <h1 class="sr-only">Predicting a branch</h1>
+  <noscript>
+    <p>Turn on JavaScript to make a prediction, or watch the <a href="{{ '/#research' | relative_url }}">whole gland</a> and the <a href="{{ '/research/architecture/' | relative_url }}">close-up of a bud</a>.</p>
+  </noscript>
+
+  <section class="trial" aria-labelledby="buds-title" hidden>
+    <header>
+      <p class="kicker">01 / 02 <span>Whole gland</span></p>
+      <h2 id="buds-title" tabindex="-1">Which bud will split next?</h2>
+      <p>Look at the three pale buds. As a bud splits in two, a small indentation called a cleft deepens along its edge.</p>
+    </header>
+    <figure>
+      <div class="scope">
+        <video width="500" height="500" muted playsinline preload="none" data-start="1.18" data-end="1.85" data-rate="0.25"
+          src="{{ '/assets/media/gland.mp4' | relative_url }}" aria-label="Three buds on a developing salivary gland. The middle bud is the smallest."></video>
+        <div class="guides" aria-hidden="true">
+          <svg viewBox="0 0 500 500" fill="none" stroke="white" stroke-width="2">
+            <path d="M95 97L184 170 M241 54L246 146 M402 79L329 148"/>
+            <g fill="white"><circle cx="184" cy="170" r="3"/><circle cx="246" cy="146" r="3"/><circle cx="329" cy="148" r="3"/></g>
+          </svg>
+          <span class="pin" style="left:19%;top:19.4%">A</span>
+          <span class="pin" style="left:48.2%;top:10.8%">B</span>
+          <span class="pin" style="left:80.4%;top:15.8%">C</span>
+        </div>
+        <span class="observed" style="left:31%;top:34.8%" aria-hidden="true" hidden></span>
+      </div>
+      <figcaption>Phase contrast · Salivary gland</figcaption>
+    </figure>
+    <div class="task">
+      <fieldset class="prediction">
+        <legend>Choose a bud to follow.</legend>
+        <div class="bud-options">
+          <label><input type="radio" name="bud" value="Left bud"><b>A</b> Left</label>
+          <label><input type="radio" name="bud" value="Middle bud"><b>B</b> Middle</label>
+          <label><input type="radio" name="bud" value="Right bud"><b>C</b> Right</label>
+        </div>
+      </fieldset>
+      <div class="observation" role="status" hidden>
+        <p class="guess"></p>
+        <p class="finding" hidden><strong>A cleft appears on the left bud.</strong> Move the slider back and forth. How early can you spot the cleft?</p>
+      </div>
+      {% include branching-controls.html next="Try a closer look" skip=true %}
+    </div>
+  </section>
+
+  <section class="trial" aria-labelledby="cleft-title" hidden>
+    <header>
+      <p class="kicker">02 / 02 <span>Single bud</span></p>
+      <h2 id="cleft-title" tabindex="-1">How many clefts will form, and where?</h2>
+      <p>Now you can see individual cells in a bud from another gland. Mark each place where you think the edge will fold inward.</p>
+    </header>
+    <figure>
+      <div class="scope">
+        <video width="486" height="500" muted playsinline preload="none" data-start="0"
+          src="{{ '/assets/media/budding.mp4' | relative_url }}" aria-label="A close-up of a bud with its outer edge traced between the two sides of the duct."></video>
+        <div class="guides" aria-hidden="true">
+          <svg viewBox="0 0 486 500" fill="none" stroke="white" stroke-width="2.5">
+            <path class="rim" stroke-dasharray="5 5" data-points="{{ site.data.bud_outline.outline | jsonify | escape }}"/>
+          </svg>
+        </div>
+        <div class="marks"></div>
+        <div class="outcomes" aria-hidden="true" hidden>
+          {% for point in site.data.bud_outline.clefts %}
+            <span class="observed" style="left:{{ point[0] | times: 100.0 | divided_by: 486 | round: 2 }}%;top:{{ point[1] | times: 100.0 | divided_by: 500 | round: 2 }}%"></span>
+          {% endfor %}
+        </div>
+      </div>
+      <figcaption>Fluorescence · <a href="{{ '/publications/' | relative_url }}#wang-2021">Wang et al. (2021)</a></figcaption>
+    </figure>
+    <div class="task">
+      <div class="prediction">
+        <p>Tap the outline to add a mark. Drag it to adjust.</p>
+        <div class="mark-tools">
+          <strong class="count" aria-live="polite">0 marks</strong>
+          <button type="button" class="add-mark">+ Add mark</button>
+          <button type="button" class="remove-mark" disabled>Remove</button>
+        </div>
+        <div class="placement" hidden>
+          <label for="placement">Mark 1</label>
+          <input id="placement" type="range" min="0" max="100" step="0.25" value="10">
+        </div>
+      </div>
+      <div class="observation" role="status" hidden>
+        <p class="guess"></p>
+        <p class="finding" hidden><strong>Two clefts form in this movie.</strong> The white circles show where. Would another bud with the same starting shape split in the same places?</p>
+      </div>
+      {% include branching-controls.html next="Start over" %}
+    </div>
+  </section>
+
+  <div class="branching-note">
+    <h2>What can we predict?</h2>
+    <p>Each movie shows one way a gland grew. We’re studying how the arrangement of cells and their interactions change the chances of a branch forming at a particular place and time.</p>
+    <a href="{{ '/research/architecture/' | relative_url }}">Read about our prediction research →</a>
+  </div>
+</main>
