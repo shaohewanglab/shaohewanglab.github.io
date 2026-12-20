@@ -11,7 +11,6 @@ overview:
   movie: gland
   seconds: 6
   caption: Watch a single bud grow into a branching salivary gland over four days.
-  credit: Phase contrast time-lapse by Jeff Hsu and Ken Yamada (NIH).
 ---
 
 With each breath, air travels through a tree of ever finer airways to millions of tiny air sacs, where oxygen enters your blood. Kidneys and glands also grow branching networks, each suited to a different task.
