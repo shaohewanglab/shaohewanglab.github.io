@@ -1,18 +1,33 @@
-{% assign topics = site.research | sort: 'order' %}
-<section id="research" class="research wrap" aria-labelledby="question">
-  <div class="intro">
-    <h1 id="question">How do cells<br><em>make organs?</em></h1>
-    <p>Lungs, kidneys, and many glands branch round after round, packing into a small space a large surface area for exchange or secretion. No cell can see the whole organ. We combine live imaging, molecular tools, and computational models to study how cells use local information to build branched organs.</p>
-    <nav class="topics" aria-label="Research questions">
-      {% for topic in topics %}
-        <a href="{{ topic.url | relative_url }}">
-          <span class="ordinal" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
-          {{ topic.title }}<span class="pointer" aria-hidden="true">→</span>
-        </a>
-      {% endfor %}
-    </nav>
+<header class="opening">
+  <div class="wrap">
+    <h1>{{ page.headline | escape }} <em>{{ page.emphasis | escape }}</em></h1>
+    <p>{{ page.description | escape }}</p>
   </div>
-  <div id="view-overview">
-    {% include movie.html topic=page.overview %}
+  <div class="opening-art" aria-hidden="true">
+    <img src="{{ '/assets/media/' | append: page.overview.still | relative_url }}"
+         width="1536" height="1432" alt="" fetchpriority="high">
   </div>
+</header>
+
+<section id="research" class="research wrap" aria-labelledby="research-heading">
+  <div class="overview">
+    <h2 class="section-title" id="research-heading">{{ page.overview.heading | escape }}</h2>
+    <div id="view-overview">
+      {% include movie.html topic=page.overview %}
+    </div>
+    <div class="narrative">{{ content }}</div>
+  </div>
+
+  {% assign topics = site.research | sort: 'order' %}
+  <nav class="topics" aria-label="Research questions">
+    {% for topic in topics %}
+      <a href="{{ topic.url | relative_url }}">
+        <span class="ordinal" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+        <svg width="23" height="18" viewBox="0 0 23 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M1 9h20m-7-7 7 7-7 7"/>
+        </svg>
+        <span class="topic-title">{{ topic.title | escape }}</span>
+      </a>
+    {% endfor %}
+  </nav>
 </section>

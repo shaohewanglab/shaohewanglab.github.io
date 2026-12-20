@@ -14,9 +14,10 @@
 
 - date: "2024-05"
   announce: true
-  title: "Angelo’s book chapter is online!"
   paper: morales-2024
-  detail: "Congrats, Angelo!"
+  news_name: "Angelo"
+  news_type: "book chapter"
+  news_topic: "the mechanics of salivary gland development"
 
 - date: "2024-05"
   announce: true
@@ -35,9 +36,10 @@
 
 - date: "2023-06"
   announce: true
-  title: "Di’s review on tissue morphogenesis is online!"
   paper: wu-2023
-  detail: "Congrats, Di!"
+  news_name: "Di"
+  news_type: "review"
+  news_topic: "tissue morphogenesis"
 
 # Older announcements retained for reference.
 - date: "2023-06"

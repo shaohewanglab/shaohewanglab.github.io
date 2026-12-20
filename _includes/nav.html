@@ -1,8 +1,9 @@
 <header class="mast">
   <div class="wrap mast-inner">
     <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="doublet{% if page.layout == 'home' %} doublet-intro{% endif %}" aria-hidden="true"></span>
       <strong>{{ site.title }}</strong>
-      <span>{{ site.affiliation }}</span>
+      <span class="affiliation">{{ site.affiliation }}</span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
     <nav aria-label="Main" id="navigation">

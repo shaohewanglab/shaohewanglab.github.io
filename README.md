@@ -19,6 +19,7 @@ Use a serial comma before the final “and” or “or” in lists of three or m
 
 | To update | Edit |
 | --- | --- |
+| Homepage headline, introduction, and research overview | [Homepage](./index.md) |
 | Papers and preprint announcements | [Publications](./_data/publications.yml) |
 | Lab milestones and other news | [News](./_data/news.yml) |
 | Research topics, captions, and related papers | [Research](./_research/) |
@@ -45,6 +46,8 @@ Other announcements go in `_data/news.yml`. The homepage shows up to five items,
 
 Each file in `_research/` creates a project page and a direct link to it on the homepage. Its filename determines the page URL. Set `order` to change the sequence.
 
+The homepage uses `overview.still` for the decorative banner. The purple tint and crop come from [the home styles](./_includes/home-styles.css). To replace the still, put a WebP with a light background in `assets/media/`, update the filename in `index.md`, and check the crop on a phone and desktop.
+
 The homepage features the `overview` movie from `index.md`. Both the overview and individual project movies play once when they come into view, then offer **Replay**. Visitors who prefer reduced motion can start playback with **Play**. The **Research overview** link on each project page returns to the homepage.
 
 Store a silent MP4 and a matching WebP poster in `assets/media/`. Set `movie` to the filename without the extension. Update `seconds` and `caption`. Captions support Markdown links. Set `movie_by` to the name on a team profile to link the credit to that person. For a separate citation or other attribution, add `credit`. To link it to a publication, set `source_paper` to the paper’s ID. Check the scale bar, time labels, and credits at phone size. Use the same aspect ratio for the poster and the movie so the player keeps its shape when playback begins.
@@ -69,5 +72,7 @@ python3 scripts/check_site.py
 The optional Python 3 check tests local links, media, anchors, page headings, and link targets in the build. Check external destinations and movie playback in a browser.
 
 ## Credits and reuse
+
+The site uses [Source Sans 3](./assets/fonts/source-sans-3-LICENSE.txt), self-hosted from Fontsource (Latin variable, 5.3.2).
 
 The original site used the Agency Jekyll theme under the [MIT license](./LIBRARY-LICENSE.txt). The site code may be used as a template. Please obtain explicit permission from the author before reusing lab images or videos.

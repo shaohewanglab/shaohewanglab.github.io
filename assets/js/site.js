@@ -175,7 +175,8 @@ if (document.getElementById('research')) {
   const sections = [...nav.querySelectorAll('a')].filter(link => link.hash);
   const updateSection = () => {
     const nearEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
-    let visible;
+    // The opening statement introduces Research above its anchor.
+    let visible = sections[0];
     for (const link of sections) {
       const top = document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top;
       if (top <= 140 || nearEnd) visible = link;

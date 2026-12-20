@@ -1,25 +1,20 @@
 /* Publications */
 .papers-heading { margin-bottom: 2rem; }
-.papers-heading p { margin: 1rem 0; }
-.papers-key,
-.paper-meta ul,
-.lab-news .news-list {
+.papers-heading .page-title { margin-bottom: .75rem; }
+.papers-key, .paper-meta ul, .lab-news .news-list {
+  list-style: none;
   margin: 0;
   padding: 0;
-  list-style: none;
 }
-.papers-key,
-.paper-meta,
-.paper-meta ul {
+.papers-key, .paper-meta, .paper-meta ul {
   display: flex;
-  align-items: baseline;
   flex-wrap: wrap;
-  gap: .4rem 1.25rem;
-  font-size: .9rem;
+  align-items: baseline;
+  gap: .5rem 1.35rem;
+  font-size: .97rem;
 }
-.papers-key { color: var(--muted); }
-.papers-key strong,
-.paper-authors strong { color: var(--ink); }
+.papers-key { color: var(--muted); margin-top: 1.25rem; }
+.papers-key strong, .paper-authors strong { color: var(--ink); font-weight: 680; }
 .papers-page sup {
   font-size: .78em;
   line-height: 0;
@@ -28,48 +23,55 @@
 }
 .papers-year {
   display: grid;
-  grid-template-columns: minmax(7rem, 17%) minmax(0, 1fr);
+  grid-template-columns: minmax(7rem, 15%) minmax(0, 1fr);
   border-top: 1px solid var(--rule);
 }
 .papers-year h2 {
-  margin: 0;
-  padding-top: 1.8rem;
+  align-self: start;
+  position: sticky;
+  top: 5rem;
+  padding-top: 1.85rem;
   color: var(--accent);
-  font: 400 2.1rem/1.15 Georgia, serif;
-  font-variant-numeric: lining-nums;
+  font: 600 2rem/1.15 var(--sans);
+  letter-spacing: -.025em;
 }
-.papers-year .paper {
-  padding: 2rem 0;
-  scroll-margin-top: 5rem;
+.paper { padding: 2rem 0; }
+.paper + .paper { border-top: 1px solid var(--rule); }
+.paper h3 {
+  max-width: 72ch;
+  font: 610 clamp(1.28rem, 2vw, 1.57rem)/1.23 var(--sans);
+  letter-spacing: -.018em;
+  text-wrap: balance;
 }
-.papers-year .paper + .paper { border-top: 1px solid var(--rule); }
-.papers-year .paper h3 {
-  margin: 0;
-  font: 400 clamp(1.3rem, 2.1vw, 1.65rem)/1.25 Georgia, serif;
-  text-wrap: pretty;
-}
-.papers-year .paper h3 a {
+.paper:target h3 { border-left: 3px solid var(--accent); margin-left: -1rem; padding-left: calc(1rem - 3px); }
+.paper h3 a, .reading li a {
   color: var(--ink);
-  text-decoration: underline;
   text-decoration-color: var(--rule);
   text-decoration-thickness: 1px;
   text-underline-offset: .16em;
 }
-.papers-year .paper h3 a:is(:hover, :focus-visible) {
+.paper h3 a:is(:hover, :focus-visible), .reading li a:is(:hover, :focus-visible) {
   color: var(--accent);
   text-decoration-color: currentColor;
 }
 .paper-authors {
-  max-width: 92ch;
-  margin: .75rem 0;
+  margin: .65rem 0 .8rem;
   color: var(--muted);
-  font-size: .98rem;
-  line-height: 1.65;
+  font-size: 1.025rem;
+  line-height: 1.58;
 }
-.paper-meta p { margin: 0; }
-.paper-meta cite { font-weight: 600; }
-.paper-meta a,
-.lab-news .news-list a { font-weight: 600; }
+.author { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+.paper-meta cite { font-weight: 600; font-style: normal; }
+.paper-meta ul { column-gap: 1.1rem; }
+.paper-meta a, .lab-news .news-list a { font-weight: 600; }
+.paper-meta a { display: inline-flex; align-items: center; gap: .35rem; }
+.paper-meta a::after {
+  content: "";
+  width: .68em;
+  height: .68em;
+  background: currentColor;
+  clip-path: polygon(0 90%, 74% 15%, 14% 15%, 14% 0, 100% 0, 100% 86%, 85% 86%, 85% 26%, 10% 100%);
+}
 
 /* Lab news */
 .lab-news .news-list { border-top: 1px solid var(--rule); }
@@ -86,8 +88,7 @@
   border-bottom: 1px solid var(--rule);
 }
 .lab-news time {
-  font-size: .9rem;
-  font-variant-numeric: tabular-nums;
+  font: .81rem/1.45 var(--mono);
   color: var(--muted);
 }
 .lab-news .news-list span { color: var(--muted); }
@@ -101,8 +102,10 @@
 @media (max-width: 42rem) {
   .papers-year,
   .lab-news .news-list li { grid-template-columns: minmax(0, 1fr); }
-  .papers-year h2 { padding-top: 1.25rem; font-size: 1.65rem; }
-  .papers-year .paper { padding: 1.5rem 0; }
-  .papers-year .paper:first-child { padding-top: .85rem; }
-  .papers-key { font-size: .85rem; gap: .3rem 1rem; }
+  .papers-year h2 { position: static; padding-top: 1.25rem; font-size: 1.65rem; }
+  .paper { padding: 1.5rem 0; }
+  .paper:first-child { padding-top: .85rem; }
+  .papers-key { font-size: .91rem; gap: .35rem 1rem; }
+  .paper-authors { font-size: 1rem; }
+  .paper:target h3 { margin-left: -.75rem; padding-left: calc(.75rem - 3px); }
 }

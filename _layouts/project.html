@@ -3,10 +3,13 @@ layout: default
 ---
 <main class="section wrap project">
   <a class="back" href="{{ '/#research' | relative_url }}">← Research overview</a>
-  <div class="project-grid">
-    <article class="prose">
+  <article class="project-grid">
+    <header>
       <p class="kicker">{{ page.title }}</p>
       <h1 class="page-title">{{ page.question }}</h1>
+    </header>
+    {% include movie.html topic=page %}
+    <div class="prose">
       {{ content }}
       {% assign topics = site.research | sort: 'order' %}
       {% for topic in topics %}
@@ -15,9 +18,8 @@ layout: default
           <a class="next-question" href="{{ topics[next].url | relative_url }}">Next question · {{ topics[next].title }}&nbsp;→</a>
         {% endif %}
       {% endfor %}
-    </article>
-    {% include movie.html topic=page %}
-  </div>
+    </div>
+  </article>
   {% if page.reading and page.reading != empty %}
   <section class="reading" aria-label="Related publications">
     <h2 class="section-title">Related reading</h2>

@@ -4,14 +4,14 @@
   <time datetime="{{ month }}">{{ month | append: "-01" | date: "%b %Y" }}</time>
   <div>
     {% if item.news_topic %}
-      {{ item.news_name | escape }}’s <a href="{{ item.url | escape }}">preprint on {{ item.news_topic | escape }}</a> is online!
+      {% assign destination = item.url %}
+      {% if item.paper %}
+        {% assign destination = '/publications/' | relative_url | append: '#' | append: item.paper %}
+      {% endif %}
+      {{ item.news_name | escape }}’s <a href="{{ destination | escape }}">{{ item.news_type | default: "preprint" | escape }} on {{ item.news_topic | escape }}</a> is online!
       <span>Congrats, {{ item.news_name | escape }}!</span>
     {% else %}
-      {% if item.paper %}
-        <a href="{{ '/publications/' | relative_url }}#{{ item.paper }}">{{ item.title | escape }}</a>
-      {% else %}
-        {{ item.title | escape }}
-      {% endif %}
+      {{ item.title | escape }}
       {% if item.detail %}<span>{{ item.detail | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% endif %}
     {% endif %}
   </div>
