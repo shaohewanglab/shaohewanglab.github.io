@@ -12,9 +12,12 @@ interactive: true
     <p>Turn on JavaScript to make a prediction, or watch the <a href="{{ '/#research' | relative_url }}">whole gland</a> and the <a href="{{ '/research/architecture/' | relative_url }}">close-up of a bud</a>.</p>
   </noscript>
 
-  <section class="trial" aria-labelledby="buds-title" hidden>
+  <section class="trial" id="whole-gland" aria-labelledby="buds-title" hidden>
     <header>
-      <p class="kicker">01 / 02 <span>Whole gland</span></p>
+      <nav class="trial-switch" aria-label="Branching exercises">
+        <span aria-current="step"><span>01</span> Whole gland</span>
+        <a href="#close-up"><span>02</span> Single bud</a>
+      </nav>
       <h2 id="buds-title" tabindex="-1">Which bud will split next?</h2>
       <p>Look at the three pale buds. As a bud splits in two, a small indentation called a cleft deepens along its edge.</p>
     </header>
@@ -48,13 +51,16 @@ interactive: true
         <p class="guess"></p>
         <p class="finding" hidden><strong>A cleft appears on the left bud.</strong> Move the slider back and forth. How early can you spot the cleft?</p>
       </div>
-      {% include branching-controls.html next="Try a closer look" skip=true %}
+      {% include branching-controls.html %}
     </div>
   </section>
 
-  <section class="trial" aria-labelledby="cleft-title" hidden>
+  <section class="trial" id="close-up" aria-labelledby="cleft-title" hidden>
     <header>
-      <p class="kicker">02 / 02 <span>Single bud</span></p>
+      <nav class="trial-switch" aria-label="Branching exercises">
+        <a href="#whole-gland"><span>01</span> Whole gland</a>
+        <span aria-current="step"><span>02</span> Single bud</span>
+      </nav>
       <h2 id="cleft-title" tabindex="-1">How many clefts will form, and where?</h2>
       <p>Now you can see individual cells in a bud from another gland. Mark each place where you think the edge will fold inward.</p>
     </header>
@@ -93,7 +99,7 @@ interactive: true
         <p class="guess"></p>
         <p class="finding" hidden><strong>Two clefts form in this movie.</strong> The white circles show where. Would another bud with the same starting shape split in the same places?</p>
       </div>
-      {% include branching-controls.html next="Start over" %}
+      {% include branching-controls.html close_up=true %}
     </div>
   </section>
 

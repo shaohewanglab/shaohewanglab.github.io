@@ -3,11 +3,11 @@ import { outlinePath } from './bud-outline.js';
 // Two views of recorded development. All times are movie seconds, not biological time.
 const trials = [...document.querySelectorAll('.trial')];
 
-function prepareTrial(trial, index) {
+function prepareTrial(trial) {
   const video = trial.querySelector('video');
   const scope = trial.querySelector('.scope');
   const reveal = trial.querySelector('.reveal');
-  const next = trial.querySelector('.next-trial');
+  const restart = trial.querySelector('.restart');
   const scrub = trial.querySelector('.scrub');
   const seek = scrub.querySelector('input');
   const prediction = trial.querySelector('.prediction');
@@ -18,7 +18,7 @@ function prepareTrial(trial, index) {
   const choices = [...trial.querySelectorAll('input[type=radio]')];
   const pins = [...trial.querySelectorAll('.pin')];
   const rim = trial.querySelector('.rim');
-  const markers = rim && setupMarks(trial, scope, rim);
+  const markers = rim && setupMarks(trial, scope, rim, updateChoice);
   const start = Number(video.dataset.start);
   let end, frame;
 
@@ -42,7 +42,8 @@ function prepareTrial(trial, index) {
 
   function updateChoice() {
     pins.forEach((pin, i) => pin.classList.toggle('selected', choices[i].checked));
-    reveal.disabled = !trial.classList.contains('ready') || !(rim || choices.some(c => c.checked));
+    const hasPrediction = markers ? markers.hasMarks : choices.some(c => c.checked);
+    reveal.disabled = !trial.classList.contains('ready') || !hasPrediction || video.error !== null;
   }
 
   function ready() {
@@ -53,12 +54,11 @@ function prepareTrial(trial, index) {
   }
 
   function reset() {
-    trial.hidden = false;
     trial.classList.add('predicting');
     trial.classList.remove('ready');
     prediction.hidden = false;
     for (const el of [ring, observation, finding, scrub, failure]) el.hidden = true;
-    next.hidden = index !== 0;
+    if (restart) restart.hidden = true;
     reveal.disabled = true;
     reveal.textContent = 'Loading movie…';
     seek.value = 0;
@@ -90,7 +90,8 @@ function prepareTrial(trial, index) {
     stop();
     if (Math.abs(video.currentTime - end) > .001) video.currentTime = end;
     seek.value = 100;
-    ring.hidden = finding.hidden = next.hidden = scrub.hidden = false;
+    ring.hidden = finding.hidden = scrub.hidden = false;
+    if (restart) restart.hidden = false;
     reveal.textContent = 'Replay';
   }
 
@@ -136,14 +137,6 @@ function prepareTrial(trial, index) {
     video.currentTime = start + (end - start) * seek.valueAsNumber / 100;
     if (seek.valueAsNumber === 0) reveal.textContent = 'Play';
   });
-  next.addEventListener('click', () => {
-    stop();
-    trial.hidden = true;
-    const other = (index + 1) % trials.length;
-    resets[other]();
-    trials[other].querySelector('h2').focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-  });
   if (!markers) {
     scope.addEventListener('click', place);
     prediction.addEventListener('input', updateChoice);
@@ -158,12 +151,18 @@ function prepareTrial(trial, index) {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && !video.paused) stop();
   });
-  return reset;
+  return {
+    reset,
+    hide() {
+      if (!video.paused) stop();
+      trial.hidden = true;
+    }
+  };
 }
 
 // Visitor marks are fractions of the original open curve. They never follow the
 // tissue or snap to the two observed clefts in the final frame.
-function setupMarks(trial, scope, rim) {
+function setupMarks(trial, scope, rim, onChange) {
   const layer = trial.querySelector('.marks');
   const slider = trial.querySelector('#placement');
   const remove = trial.querySelector('.remove-mark');
@@ -179,6 +178,7 @@ function setupMarks(trial, scope, rim) {
     selected = mark;
     count.textContent = marks.length === 1 ? '1 mark' : marks.length + ' marks';
     remove.disabled = !mark;
+    onChange();
     slider.parentElement.hidden = !mark;
     marks.forEach((m, i) => {
       m.button.textContent = i + 1;
@@ -257,6 +257,7 @@ function setupMarks(trial, scope, rim) {
   });
 
   return {
+    get hasMarks() { return marks.length > 0; },
     reset() {
       layer.replaceChildren();
       marks.length = 0;
@@ -276,5 +277,33 @@ function setupMarks(trial, scope, rim) {
   };
 }
 
-const resets = trials.map(prepareTrial);
-resets[location.hash === '#close-up' ? 1 : 0]();
+// Navigation keeps predictions and paused frames. Only Start over resets both.
+const players = new Map(trials.map(trial => [trial, prepareTrial(trial)]));
+const visited = new Set();
+let active;
+
+function showTrial() {
+  const target = trials.find(t => '#' + t.id === location.hash);
+  // Leave other anchors, such as Skip to content, within the current exercise.
+  if (active && location.hash && !target) return;
+  const trial = target || trials[0];
+  if (trial === active) return;
+  if (active) players.get(active).hide();
+  trial.hidden = false;
+  if (!visited.has(trial)) {
+    players.get(trial).reset();
+    visited.add(trial);
+  }
+  if (active) {
+    trial.querySelector('h2').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  active = trial;
+}
+
+document.querySelector('.restart').addEventListener('click', () => {
+  visited.clear();
+  location.hash = 'whole-gland';
+});
+window.addEventListener('hashchange', showTrial);
+showTrial();

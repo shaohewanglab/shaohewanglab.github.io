@@ -1,6 +1,11 @@
 <div class="trial-actions">
   <button class="reveal" type="button" disabled>Loading movie…</button>
-  <button class="next-trial" type="button"{% unless include.skip %} hidden{% endunless %}>{{ include.next }} →</button>
+  {% if include.close_up %}
+    <a href="#whole-gland">Back to whole gland</a>
+    <button class="restart" type="button" hidden>Start over</button>
+  {% else %}
+    <a href="#close-up">Try a closer look →</a>
+  {% endif %}
 </div>
 <div class="scrub" hidden>
   <span>Before</span>

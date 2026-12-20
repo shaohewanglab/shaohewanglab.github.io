@@ -50,8 +50,17 @@
 .overview h2 { margin-bottom: 1.35rem; }
 .narrative { text-wrap: pretty; }
 .narrative p + p { margin-top: 1em; }
-.try-branching { display: inline-block; padding-block: .6rem; font-size: 1rem; font-weight: 600; text-decoration: none; }
+.try-branching { display: inline-block; padding-block: .6rem; text-wrap: balance; font-size: 1rem; font-weight: 600; text-decoration: none; }
 .try-branching:hover { text-decoration: underline; }
+.try-branching span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .try-branching span.cue { animation: prediction-nudge 1.45s ease-in-out .15s; }
+  @keyframes prediction-nudge {
+    0%, 50%, 100% { transform: translateX(0); }
+    24% { transform: translateX(.55rem); }
+    72% { transform: translateX(.38rem); }
+  }
+}
 .topics {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

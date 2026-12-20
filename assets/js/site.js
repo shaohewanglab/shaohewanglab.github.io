@@ -169,6 +169,52 @@ if (movies.length && 'IntersectionObserver' in window) {
   }
 }
 
+// Cue the prediction link after a full viewing, with one reminder 30 seconds later.
+const overviewMovie = document.querySelector('#view-overview video');
+const predictionArrow = document.querySelector('.try-branching span');
+if (overviewMovie && predictionArrow) {
+  const clearCue = () => predictionArrow.classList.remove('cue');
+  predictionArrow.addEventListener('animationend', clearCue);
+  predictionArrow.addEventListener('animationcancel', clearCue);
+
+  function nudge() {
+    if (reducedMotion.matches || document.hidden || !overviewMovie.paused ||
+        document.fullscreenElement || overviewMovie.webkitDisplayingFullscreen) return;
+    predictionArrow.classList.add('cue');
+  }
+
+  function startCues() {
+    nudge();
+    // Skip the reminder if the visitor has moved on. Don't queue it for later.
+    window.setTimeout(() => {
+      const { top, bottom } = predictionArrow.getBoundingClientRect();
+      if (top >= mast.offsetHeight && bottom <= window.innerHeight) nudge();
+    }, 30000);
+  }
+
+  function cueWhenVisible() {
+    if (reducedMotion.matches) return;
+    if (!('IntersectionObserver' in window)) return startCues();
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .9) return;
+      observer.disconnect();
+      startCues();
+    }, { threshold: .9, rootMargin: `-${mast.offsetHeight}px 0px 0px` });
+    observer.observe(predictionArrow);
+  }
+  overviewMovie.addEventListener('ended', function onComplete() {
+    // Ignore a jump to the end. Allow for small differences in media timestamps.
+    const played = overviewMovie.played;
+    if (!played.length || played.start(0) > .1 || played.end(0) < overviewMovie.duration - .1) return;
+    overviewMovie.removeEventListener('ended', onComplete);
+    if (document.fullscreenElement === overviewMovie) {
+      overviewMovie.addEventListener('fullscreenchange', cueWhenVisible, { once: true });
+    } else if (overviewMovie.webkitDisplayingFullscreen) {
+      overviewMovie.addEventListener('webkitendfullscreen', cueWhenVisible, { once: true });
+    } else cueWhenVisible();
+  });
+}
+
 if (document.getElementById('research')) {
   // Retain bookmarks to the original publications section.
   if (location.hash === '#publications') location.replace(document.getElementById('publications').href);
